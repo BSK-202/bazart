@@ -4,12 +4,12 @@
 
 <div align="center">
 
-![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.6-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-20-DD0031?style=for-the-badge\&logo=angular\&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge\&logo=flask\&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.6-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Angular](https://img.shields.io/badge/Angular-20-DD0031?style=for-the-badge&logo=angular&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.x-000000?style=for-the-badge&logo=flask&logoColor=white)
 
 **L'art de l'authentique, expertisé et sécurisé.**
 
@@ -631,30 +631,11 @@ docker-compose up --build
 
 ---
 
-# 🖥️ Captures d'écran
+# 🖥️ Aperçu de l'application
 
-Ajoute tes captures dans :
+Les interfaces à illustrer sont le catalogue, le détail d'un objet, les enchères, le portefeuille, le profil et l'administration.
 
-```text
-docs/
-└── screenshots/
-    ├── home.png
-    ├── product-details.png
-    ├── auction.png
-    ├── wallet.png
-    ├── profile.png
-    └── admin-moderation.png
-```
-
-Puis présente-les dans le README :
-
-| Accueil                               | Détail d'un objet                                |
-| ------------------------------------- | ------------------------------------------------ |
-| ![Accueil](docs/screenshots/home.png) | ![Produit](docs/screenshots/product-details.png) |
-
-| Portefeuille                           | Administration                                  |
-| -------------------------------------- | ----------------------------------------------- |
-| ![Wallet](docs/screenshots/wallet.png) | ![Admin](docs/screenshots/admin-moderation.png) |
+Les captures réelles du projet restent à ajouter dans `docs/screenshots/`.
 
 ---
 
@@ -762,19 +743,19 @@ Projet privé.
 
 ### BSK-202
 
-[![GitHub](https://img.shields.io/badge/GitHub-BSK--202-181717?style=for-the-badge\&logo=github)](https://github.com/BSK-202)
+[![GitHub](https://img.shields.io/badge/GitHub-BSK--202-181717?style=for-the-badge&logo=github)](https://github.com/BSK-202)
 
 ### fadmajadda
 
-[![GitHub](https://img.shields.io/badge/GitHub-fadmajadda-181717?style=for-the-badge\&logo=github)](https://github.com/fadmajadda)
+[![GitHub](https://img.shields.io/badge/GitHub-fadmajadda-181717?style=for-the-badge&logo=github)](https://github.com/fadmajadda)
 
 ### ImanSah
 
-[![GitHub](https://img.shields.io/badge/GitHub-imanesah-181717?style=for-the-badge\&logo=github)](https://github.com/imanesah)
+[![GitHub](https://img.shields.io/badge/GitHub-imanesah-181717?style=for-the-badge&logo=github)](https://github.com/imanesah)
 
 ### Chebila
 
-[![GitHub](https://img.shields.io/badge/GitHub-Chebila-181717?style=for-the-badge\&logo=github)](https://github.com/Chebila)
+[![GitHub](https://img.shields.io/badge/GitHub-Chebila-181717?style=for-the-badge&logo=github)](https://github.com/Chebila)
 
 </div>
 
