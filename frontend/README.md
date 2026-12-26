@@ -1,59 +1,43 @@
-# Frontend
+# Bazart — Frontend Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.3.
+Interface web de Bazart, marketplace dédiée aux objets rares, anciens et de collection.
 
-## Development server
+## Interfaces
 
-To start a local development server, run:
+- Catalogue, navigation par catégories et détails des annonces.
+- Gestion des publications et espace utilisateur.
+- Portefeuille et interfaces de modération.
 
-```bash
-ng serve
-```
+## Technologies
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Angular 20 · TypeScript · PrimeNG · Firebase / AngularFire · Chart.js · RxJS
 
-## Code scaffolding
+## Développement local
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js compatible avec Angular 20 et npm.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Depuis la racine du dépôt :
 
 ```bash
-ng generate --help
+cd frontend
+npm ci
+npm start
 ```
 
-## Building
+Ouvrir [http://localhost:4200](http://localhost:4200). Configurer l'URL de l'API Java et les paramètres Firebase dans l'environnement de développement.
 
-To build the project run:
+## Commandes
 
 ```bash
-ng build
+npm run build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Structure
 
-## Running unit tests
+- `src/app/` : composants racine et configuration.
+- `src/components/` : interfaces applicatives.
+- `src/services/` : services et appels HTTP.
+- `src/environments/` : configuration par environnement.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Consulter le [README principal](../README.md) pour démarrer Spring Boot, PostgreSQL et le service d'analyse des images.
