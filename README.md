@@ -17,6 +17,19 @@
 
 ---
 
+## Le projet en bref
+
+| Composant | Rôle |
+| :--- | :--- |
+| Spring Boot | API, catalogue, utilisateurs et logique métier |
+| Angular | Interfaces client et administration |
+| Flask / Transformers | Analyse automatisée des images |
+| PostgreSQL | Persistance des données |
+
+**Accès rapide :** [Fonctionnalités](#-fonctionnalités) · [Architecture](#-architecture) · [Installation](#-installation) · [Docker](#-docker) · [Roadmap](#-roadmap)
+
+---
+
 ## 📌 Présentation
 
 **Bazart** est une plateforme web full-stack dédiée à la publication, à la découverte et à la vente aux enchères d'objets rares, anciens et de collection.
@@ -207,45 +220,29 @@ Bazart adopte une architecture séparant clairement les différentes responsabil
 
 ```text
 bazart/
-│
-├── backend/
+├── backend/             # API Spring Boot / Maven
 │   ├── src/
-│   │   └── main/
-│   │       └── java/
-│   │           └── com/
-│   │               └── marketplace/
-│   │                   ├── admin/
-│   │                   ├── auth/
-│   │                   ├── catalog/
-│   │                   ├── interaction/
-│   │                   ├── user/
-│   │                   ├── wallet/
-│   │                   └── core/
-│   │
+│   ├── Dockerfile
 │   └── pom.xml
-│
-├── frontend/
+├── frontend/            # Application Angular
 │   ├── src/
+│   │   ├── app/
 │   │   ├── components/
-│   │   │   ├── client/
-│   │   │   ├── admin/
-│   │   │   └── ui/
 │   │   ├── services/
 │   │   └── environments/
-│   │
+│   ├── Dockerfile
 │   └── package.json
-│
-├── Image_Detector/
-│   ├── app.py
-│   └── requirements.txt
-│
+├── Image_Detector/      # Service IA Python
+│   └── app.py
 ├── scripts/
 │   └── init-data.sh
-│
+├── assets/
 ├── docker-compose.yml
 ├── Jenkinsfile
 └── README.md
 ```
+
+Voir aussi le [guide frontend](frontend/README.md).
 
 ---
 
@@ -498,10 +495,10 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-Installer les dépendances :
+Le service IA ne contient pas encore de fichier `requirements.txt` dans cette branche. Installer ses dépendances :
 
 ```bash
-pip install -r requirements.txt
+pip install flask transformers pillow torch
 ```
 
 Puis lancer le service :
