@@ -23,7 +23,7 @@
 | :--- | :--- |
 | Spring Boot | API, catalogue, utilisateurs et logique métier |
 | Angular | Interfaces client et administration |
-| Flask / Transformers | Analyse automatisée des images |
+| Flask / Transformers | Prototype indépendant de détection d'images générées par IA |
 | PostgreSQL | Persistance des données |
 
 **Accès rapide :** [Fonctionnalités](#-fonctionnalités) · [Architecture](#-architecture) · [Installation](#-installation) · [Docker](#-docker) · [Roadmap](#-roadmap)
@@ -46,7 +46,7 @@ La plateforme couvre plusieurs catégories :
 
 L'objectif est de proposer un environnement permettant aux utilisateurs de publier leurs objets, de consulter les annonces et de participer aux enchères, tout en intégrant un processus de **modération et d'expertise des publications**.
 
-Une composante d'intelligence artificielle est également intégrée afin d'analyser les images soumises et de détecter les images potentiellement générées artificiellement.
+Le dépôt contient également un prototype indépendant de détection d'images potentiellement générées par IA. Son intégration au parcours de publication reste à finaliser.
 
 ---
 
@@ -128,33 +128,23 @@ L'administration permet notamment de gérer le contenu publié sur la plateforme
 
 # 🤖 Intelligence artificielle
 
-Bazart intègre un microservice indépendant dédié à l'analyse des images.
+Le dépôt contient un prototype Flask utilisant **Hugging Face Transformers** et le modèle `Organika/sdxl-detector` pour estimer si une image a été générée par IA.
 
-Le service utilise **Hugging Face Transformers** et le modèle `Organika/sdxl-detector` afin d'estimer si une image semble avoir été générée artificiellement.
+Un adaptateur Spring Boot permet d'envisager son intégration. Sur la branche `develop`, l'appel dans le contrôleur de publication est désactivé : l'analyse n'est donc pas une étape active de la modération des annonces. Le résultat ne permet pas de vérifier l'authenticité de l'objet ni de garantir la provenance d'une photo.
 
-### Pipeline
+### Pipeline du prototype (indépendant)
 
 ```text
-Utilisateur
+Image de test
     │
     ▼
-Publication d'un objet
+Microservice Image Detector (Flask)
     │
     ▼
-Upload des images
+Modèle de classification
     │
     ▼
-Microservice Image Detector
-    │
-    ▼
-Analyse de l'image
-    │
-    ├── Image probablement réelle
-    │
-    └── Image potentiellement générée par IA
-    │
-    ▼
-Décision / traitement de la publication
+Estimation de génération par IA
 ```
 
 ### Technologies utilisées
@@ -179,40 +169,17 @@ Le microservice expose notamment :
 
 # 🏗️ Architecture
 
-Bazart adopte une architecture séparant clairement les différentes responsabilités applicatives.
+Bazart sépare les responsabilités du frontend, du backend et du prototype d'analyse d'images.
 
-```text
-                         ┌──────────────────────┐
-                         │       Angular        │
-                         │      Frontend        │
-                         └──────────┬───────────┘
-                                    │
-                               HTTP / REST
-                                    │
-                                    ▼
-                         ┌──────────────────────┐
-                         │     Spring Boot      │
-                         │       Backend        │
-                         ├──────────────────────┤
-                         │ Authentication       │
-                         │ Catalog              │
-                         │ Products             │
-                         │ Users                │
-                         │ Wallet               │
-                         │ Interactions         │
-                         │ Administration       │
-                         └───────┬─────────┬────┘
-                                 │         │
-                                 │         │ HTTP
-                                 ▼         ▼
-                        ┌────────────┐  ┌─────────────────┐
-                        │ PostgreSQL │  │ Image Detector  │
-                        │            │  │     Flask       │
-                        └────────────┘  └────────┬────────┘
-                                                │
-                                                ▼
-                                      Hugging Face Model
+```mermaid
+flowchart LR
+    UI[Angular] -->|HTTP REST| API[Spring Boot Backend]
+    API --> DB[(PostgreSQL)]
+    API -. adaptation prévue .-> DET[Image Detector Flask]
+    DET --> MODEL[Hugging Face Model]
 ```
+
+Le lien en pointillés représente l'intégration envisagée, non active sur la branche `develop`. Le service Flask se lance séparément ; il n'est pas démarré par le fichier Docker Compose actuel.
 
 ---
 
